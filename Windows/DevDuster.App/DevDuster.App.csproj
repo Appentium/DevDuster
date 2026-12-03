@@ -52,8 +52,10 @@
     <ProjectReference Include="..\DevDuster.Platform\DevDuster.Platform.csproj" />
     <ProjectReference Include="..\DevDuster.Cli\DevDuster.Cli.csproj" AdditionalProperties="RuntimeIdentifier=$(RuntimeIdentifier)" />
   </ItemGroup>
-  <!-- NativeAOT only happens on publish, so a plain project reference would ship a managed helper. -->
-  <Target Name="PublishNativeHelper" BeforeTargets="AssignTargetPaths" Condition="'$(RuntimeIdentifier)' != '' and '$(DesignTimeBuild)' != 'true'">
+  <!-- NativeAOT only happens on publish, so a plain project reference would ship a managed helper.
+       Only the unpackaged build carries the helper: the Store package has no allowElevation (review denied it), so the
+       System page there hands off to Windows Settings instead. -->
+  <Target Name="PublishNativeHelper" BeforeTargets="AssignTargetPaths" Condition="'$(Unpackaged)' == 'true' and '$(RuntimeIdentifier)' != '' and '$(DesignTimeBuild)' != 'true'">
     <PropertyGroup>
       <HelperProject>..\DevDuster.Helper\DevDuster.Helper.csproj</HelperProject>
       <HelperOutput>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)helper\</HelperOutput>

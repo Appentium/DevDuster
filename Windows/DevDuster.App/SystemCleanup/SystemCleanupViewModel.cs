@@ -18,6 +18,7 @@ public sealed partial class SystemTaskViewModel : ObservableObject
     public SystemTask Task { get; }
     public string Title => Task.Title;
     public string Detail => Task.Detail;
+    public string ActionText => SystemCleanupViewModel.CanElevate ? "Clean" : "Open Settings";
 
     [ObservableProperty]
     public partial string SizeText { get; set; }
@@ -35,6 +36,10 @@ public sealed partial class SystemCleanupViewModel : ObservableObject
     }
 
     public IReadOnlyList<SystemTaskViewModel> Tasks { get; }
+
+    // The Store package can't elevate, so there each row opens Windows' own Storage settings instead of the helper.
+    public static bool CanElevate => !AppServices.IsPackaged;
+    public bool OpensSettings => !CanElevate;
 
     [ObservableProperty]
     public partial bool IsRunning { get; set; }

@@ -77,7 +77,7 @@ Core gets every Windows call through a small interface: `IFileRemover`, `IFileMe
   - Disk Map shows one "Not visible to this scan" block instead of per-volume rows, and has no "scan with admin rights": the elevated helper takes no paths.
   - A folder holding any git repository is Critical; unpushed work is not checked, so no `git` runs on unknown repos.
   - The database tool signs in as `root` on 127.0.0.1:3306 and ignores option files; a password has to be saved with `mysql_config_editor`.
-- **Elevated helper:** `devduster-helper.exe` (`Windows/DevDuster.Helper`), NativeAOT so user environment variables can't load code into it. It takes one task id (`update-cache`, `component-cleanup`, `dumps`), starts with a UAC prompt from the package folder and needs `allowElevation`. The app build publishes it into the package.
+- **Elevated helper:** `devduster-helper.exe` (`Windows/DevDuster.Helper`), NativeAOT so user environment variables can't load code into it. It takes one task id (`update-cache`, `component-cleanup`, `dumps`), starts with a UAC prompt from the app folder. Only the unpackaged build (`-p:Unpackaged=true`, the Inno installer) publishes it. The Store package has no `allowElevation` (review denied it), so there the System page shows sizes and opens Windows Storage settings instead.
 
 ## First run on the Windows PC
 1. `dotnet test Windows/DevDuster.Core.Tests`. A command-line app build (`dotnet build Windows/DevDuster.App -p:Platform=x64`) needs `%ProgramFiles(x86)%\Microsoft Visual Studio\Installer` on PATH, or the helper link fails with "vswhere.exe is not recognized".
@@ -86,7 +86,7 @@ Core gets every Windows call through a small interface: `IFileRemover`, `IFileMe
 4. Open `Windows/DevDuster.slnx`, set `DevDuster.App` as startup, platform x64, run.
 5. Check deletes by hand: a junction inside a target, a file open in another app, an item larger than the Recycle Bin limit, a USB drive.
 6. Move Tools: move a small tool, undo it, then kill the app mid-copy and relaunch.
-7. System page: confirm `devduster-helper.exe` is in the package, the UAC prompt appears and each task works from the installed package.
+7. System page: in the installer build, confirm `devduster-helper.exe` is installed, the UAC prompt appears and each task works. In the Store package, confirm there is no helper and each button opens Storage settings.
 8. Tray: close the window, check the icon, "Scan now", "Quit", and that a second launch shows the same window.
 9. Uninstaller > Leftover folders and Disk Map > Databases: check the list against what you know before removing anything.
 

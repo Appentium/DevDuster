@@ -24,6 +24,11 @@ public sealed partial class SystemCleanupPage : Page
     private async void OnRunClicked(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: SystemTask task } || ViewModel.IsRunning) return;
+        if (!SystemCleanupViewModel.CanElevate)
+        {
+            await global::Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:storagesense"));
+            return;
+        }
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,

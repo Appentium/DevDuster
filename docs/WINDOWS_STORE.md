@@ -40,10 +40,11 @@ In Partner Center, answer "Does this app access, collect or transmit personal in
 
 ## Restricted capabilities
 
-The manifest requests two restricted capabilities. Written reason for Store review: DevDuster is a developer cache cleaner that removes the files the user picks.
+The manifest requests one restricted capability. Written reason for Store review: DevDuster is a developer cache cleaner that removes the files the user picks.
 
 - `runFullTrust`: needed to read and remove developer files across the user profile, and to expose the packaged `duster.exe` console execution alias (`Windows.FullTrustApplication`).
-- `allowElevation`: needed for the System section. After a UAC prompt, the packaged native `devduster-helper.exe` runs one of three fixed tasks: Windows Update downloads, DISM component cleanup or crash dumps. It takes no paths from the caller.
+
+Review denied `allowElevation` (policy 10.6.3) for the 0.3.0 submission. From then on the Store package does not request it and does not contain `devduster-helper.exe`. Its System section only measures the Windows Update cache, component store and crash dumps, and its buttons open Windows Settings → System → Storage (`ms-settings:storagesense`), where Windows cleans them itself. The elevated helper ships only in the unpackaged installer build (`-p:Unpackaged=true`).
 
 Review denied `unvirtualizedResources` (policy 10.6.3) for the first submission. From 0.3.0 the package leaves `AppData` write virtualization on. On Windows 10 1903 and later, deleting and changing existing files in `AppData` reaches the real files, so the Cleaner is not affected. New files and links the app creates in `AppData` go to a private per-app copy. DevDuster's own settings, logs and move journal therefore live in the package's private folder, and `duster.exe` sees the same copy. Move Tools refuses folders inside `AppData` in the packaged build (`RelocationCatalog`, `appDataIsVirtualized`), because the junction it leaves would be invisible to the tool that owns the folder.
 
@@ -60,7 +61,7 @@ After the app is published in the Microsoft Store, it is installable with winget
 ## Owner checklist
 
 - [x] Reserve the name "DevDuster" in Partner Center.
-- [x] Set the publisher identity in `Windows/DevDuster.App/Package.appxmanifest` to match the Store account (`Identity Name` and `Publisher`), and keep the version in step with the release. Current values: `AppentiumLLC.DevDuster`, `CN=3DDDA94D-73E3-4BEE-99A9-29D5E2E6AB1B`, `0.3.0.0` (package family `AppentiumLLC.DevDuster_fz2ww0hnwqzk0`).
+- [x] Set the publisher identity in `Windows/DevDuster.App/Package.appxmanifest` to match the Store account (`Identity Name` and `Publisher`), and keep the version in step with the release. Current values: `AppentiumLLC.DevDuster`, `CN=3DDDA94D-73E3-4BEE-99A9-29D5E2E6AB1B`, `0.3.1.0` (package family `AppentiumLLC.DevDuster_fz2ww0hnwqzk0`).
 - [ ] Build and test on the Windows PC; the source has never been compiled. Check a real delete in `%LOCALAPPDATA%`.
 - [ ] Take Store screenshots and redact personal data: paths, project names and account names.
 - [ ] Submit the package with the written capability justification.

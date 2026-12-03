@@ -10,6 +10,14 @@
         <StackPanel Spacing="12">
             <TextBlock Text="System" Style="{ThemeResource TitleTextBlockStyle}" />
 
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Informational"
+                Title="Cleaned by Windows"
+                Message="These folders need administrator rights. The Microsoft Store version of DevDuster doesn't run anything as administrator, so it shows their size and opens Windows Settings → System → Storage → Temporary files, where Windows cleans them: Windows Update Cleanup and System error memory dump files."
+                Visibility="{x:Bind shared:Ui.Visible(ViewModel.OpensSettings)}" />
+
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <ProgressRing
                     Width="20"
@@ -37,7 +45,7 @@
                                     <TextBlock Text="{x:Bind Detail}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <TextBlock Grid.Column="1" Text="{x:Bind SizeText, Mode=OneWay}" VerticalAlignment="Center" FontWeight="SemiBold" />
-                                <Button Grid.Column="2" Content="Clean" Tag="{x:Bind Task}" Click="OnRunClicked" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Content="{x:Bind ActionText}" Tag="{x:Bind Task}" Click="OnRunClicked" VerticalAlignment="Center" />
                             </Grid>
                         </Border>
                     </DataTemplate>

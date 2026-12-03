@@ -2,11 +2,11 @@
 ;
 ; Build the unpackaged app first, then compile this script:
 ;   dotnet publish Windows/DevDuster.App -c Release -p:Platform=x64 -p:Unpackaged=true -o Windows/build/stage/DevDuster
-;   ISCC.exe /DAppVersion=0.3.0 Windows/Installer/DevDuster.iss
+;   ISCC.exe /DAppVersion=0.3.1 Windows/Installer/DevDuster.iss
 ; Output: Windows/build/DevDuster-Setup-x64.exe
 
 #ifndef AppVersion
-  #define AppVersion "0.3.0"
+  #define AppVersion "0.3.1"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\build\stage\DevDuster"
