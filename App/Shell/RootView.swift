@@ -1,20 +1,27 @@
 import AppKit
+import DusterCore
 import SwiftUI
 
 struct RootView: View {
     @Binding var selection: SidebarSection?
     let cleanerModel: CleanerModel
     let volumeMonitor: VolumeMonitorModel
+    #if APP_STORE
+    @State private var isHomeAccessPresented = !FolderAccess.covers(AppSandbox.userHome)
+    #else
     @State private var fdaModel = FullDiskAccessModel()
+    #endif
     @State private var dashboardModel = DashboardModel()
+    #if !APP_STORE
     @State private var uninstallerModel = UninstallerModel()
+    @State private var relocateModel = RelocateModel()
+    @State private var systemModel = SystemModel()
+    #endif
     @State private var developerCleanerModel = CleanerModel(developerOnly: true)
     @State private var devStorageModel = DevStorageModel()
-    @State private var relocateModel = RelocateModel()
     @State private var projectsModel = ProjectsModel()
     @State private var diskMapModel = DiskMapModel()
     @State private var largeFilesModel = LargeFilesModel()
-    @State private var systemModel = SystemModel()
 
     var body: some View {
         NavigationSplitView {
@@ -27,15 +34,23 @@ struct RootView: View {
             detailView
         }
         .task {
+            #if !APP_STORE
             fdaModel.check()
+            #endif
             volumeMonitor.start()
         }
+        #if APP_STORE
+        .sheet(isPresented: $isHomeAccessPresented) {
+            HomeAccessSheet(isPresented: $isHomeAccessPresented)
+        }
+        #else
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             fdaModel.check()
         }
         .sheet(isPresented: $fdaModel.isSheetPresented) {
             FullDiskAccessSheet(model: fdaModel)
         }
+        #endif
     }
 
     @ViewBuilder
@@ -53,20 +68,22 @@ struct RootView: View {
             )
         case .cleaner:
             CleanerView(model: cleanerModel)
+        #if !APP_STORE
         case .uninstaller:
             UninstallerView(model: uninstallerModel)
-        case .developerTools:
-            DeveloperToolsView(cleaner: developerCleanerModel, storage: devStorageModel)
         case .moveTools:
             RelocateView(model: relocateModel)
+        case .system:
+            SystemView(model: systemModel)
+        #endif
+        case .developerTools:
+            DeveloperToolsView(cleaner: developerCleanerModel, storage: devStorageModel)
         case .projects:
             ProjectsView(model: projectsModel)
         case .diskMap:
             DiskMapView(model: diskMapModel)
         case .largeFiles:
             LargeFilesView(model: largeFilesModel)
-        case .system:
-            SystemView(model: systemModel)
         case nil:
             ContentUnavailableView("Select a Section", systemImage: "sidebar.left")
         }

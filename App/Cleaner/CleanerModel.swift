@@ -59,7 +59,7 @@ final class CleanerModel {
     }
 
     /// Without a scope the chosen location is scanned. walksProjects is off for scans that only need cache folders.
-    func startScan(home: URL = FileManager.default.homeDirectoryForCurrentUser, scope: [URL]? = nil, walksProjects: Bool = true) {
+    func startScan(home: URL = AppSandbox.userHome, scope: [URL]? = nil, walksProjects: Bool = true) {
         scanTask?.cancel()
         cleanSession.dismissSummary()
         items = []

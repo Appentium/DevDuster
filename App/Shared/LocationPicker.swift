@@ -11,6 +11,9 @@ struct LocationPicker: View {
             Picker("Location", selection: Binding(
                 get: { location.choice },
                 set: { choice in
+                    #if APP_STORE
+                    if let url = choice.url, FolderAccess.requestIfNeeded(url) != .granted { return }
+                    #endif
                     location.choice = choice
                     onChange()
                 }

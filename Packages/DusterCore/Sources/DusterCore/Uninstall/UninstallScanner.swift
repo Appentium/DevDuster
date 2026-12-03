@@ -3,7 +3,7 @@ import Foundation
 public struct UninstallScanner: Sendable {
     private let home: URL
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+    public init(home: URL = AppSandbox.userHome) {
         self.home = home
     }
 

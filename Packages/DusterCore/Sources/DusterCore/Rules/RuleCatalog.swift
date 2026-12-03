@@ -4,9 +4,11 @@ public struct RuleCatalog: Sendable {
     public let home: URL
     public let rules: [Rule]
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser, developerOnly: Bool = false) {
+    public init(home: URL = AppSandbox.userHome, developerOnly: Bool = false) {
         self.home = home
-        rules = developerOnly ? Self.builtIn.filter { $0.platform != nil } : Self.builtIn
+        // Docker and simctl can't run inside the App Store sandbox.
+        let available = AppSandbox.isActive ? Self.builtIn.filter { !$0.target.runsTool } : Self.builtIn
+        rules = developerOnly ? available.filter { $0.platform != nil } : available
     }
 
     public var projectRules: [Rule] {

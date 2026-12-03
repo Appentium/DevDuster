@@ -76,12 +76,14 @@ struct DashboardView: View {
                 systemImage: "chart.line.uptrend.xyaxis",
                 tint: .purple
             )
+            #if !APP_STORE
             StatTile(
                 title: "In Trash",
                 value: ByteFormatter.string(model.totalTrashBytes),
                 systemImage: "trash",
                 tint: .orange
             )
+            #endif
         }
     }
 

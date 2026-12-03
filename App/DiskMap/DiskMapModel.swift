@@ -74,7 +74,7 @@ import DusterCore
     private var scanTask: Task<Void, Never>?
 
     init() {
-        let home = FileManager.default.homeDirectoryForCurrentUser
+        let home = AppSandbox.userHome
         selectedSource = .home(home)
         volumes = volumeService.volumes()
         remembersLocation = defaults.bool(forKey: Self.rememberKey)
@@ -122,6 +122,9 @@ import DusterCore
         panel.allowsMultipleSelection = false
         panel.prompt = "Analyze"
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        #if APP_STORE
+        FolderAccess.remember(url)
+        #endif
         customFolder = url
         selectedSource = .folder(url)
         saveLocation()

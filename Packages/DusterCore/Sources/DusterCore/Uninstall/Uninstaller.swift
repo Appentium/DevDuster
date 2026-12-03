@@ -18,7 +18,7 @@ public struct Uninstaller: Sendable {
     private let log: CleanLog
     private let helper: HelperClient
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser, helper: HelperClient = HelperClient()) {
+    public init(home: URL = AppSandbox.userHome, helper: HelperClient = HelperClient()) {
         log = CleanLog(home: home)
         self.helper = helper
     }

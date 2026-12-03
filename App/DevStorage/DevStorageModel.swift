@@ -22,7 +22,7 @@ final class DevStorageModel {
     var totalBytes: Int64 { usages.reduce(0) { $0 + $1.totalBytes } }
 
     var scanHome: URL {
-        selectedVolume?.url ?? FileManager.default.homeDirectoryForCurrentUser
+        selectedVolume?.url ?? AppSandbox.userHome
     }
 
     // On an external drive only the tool folders are scanned, never the whole drive.

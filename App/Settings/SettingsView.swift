@@ -92,6 +92,7 @@ private struct AutomationSettingsView: View {
                     .disabled(!model.lowSpaceAlertsEnabled)
             }
 
+            #if !APP_STORE
             Section {
                 Toggle("Clean the Safe tier on a schedule", isOn: $model.scheduledCleanEnabled)
                 Picker("Repeat", selection: $model.scheduleFrequency) {
@@ -122,6 +123,7 @@ private struct AutomationSettingsView: View {
             } header: {
                 Text("Scheduled Clean")
             }
+            #endif
         }
         .formStyle(.grouped)
     }

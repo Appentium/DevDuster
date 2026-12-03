@@ -1,4 +1,5 @@
 import AppKit
+import DusterCore
 import Foundation
 import Observation
 
@@ -13,7 +14,7 @@ final class FullDiskAccessModel {
     private(set) var hasAccess = true
     var isSheetPresented = false
 
-    init(home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+    init(home: URL = AppSandbox.userHome) {
         self.home = home
     }
 

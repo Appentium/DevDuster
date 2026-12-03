@@ -54,7 +54,15 @@ struct DeveloperToolsView: View {
             }
         }
         .task { storage.loadVolumes() }
-        .onChange(of: storage.selectedVolumeURL) { scan() }
+        .onChange(of: storage.selectedVolumeURL) { _, url in
+            #if APP_STORE
+            if let url, FolderAccess.requestIfNeeded(url) != .granted {
+                storage.selectedVolumeURL = nil
+                return
+            }
+            #endif
+            scan()
+        }
         .onChange(of: finishedItems) { _, items in
             if let items { storage.refresh(items: items) }
         }

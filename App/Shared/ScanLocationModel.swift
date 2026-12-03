@@ -47,7 +47,7 @@ final class ScanLocationModel {
     private let lastLocationKey: String
     private let defaults = UserDefaults.standard
     private let volumeService = VolumeService()
-    private let home = FileManager.default.homeDirectoryForCurrentUser
+    private let home = AppSandbox.userHome
     private(set) var volumes: [Volume] = []
     private(set) var customFolder: URL?
 
@@ -96,6 +96,9 @@ final class ScanLocationModel {
         panel.allowsMultipleSelection = false
         panel.prompt = "Scan"
         guard panel.runModal() == .OK, let url = panel.url else { return false }
+        #if APP_STORE
+        FolderAccess.remember(url)
+        #endif
         customFolder = url
         choice = .folder(url)
         return true

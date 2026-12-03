@@ -44,7 +44,7 @@ public struct LargeFileFinder: Sendable {
     private let home: URL
     private let volumes: VolumeService
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser, volumes: VolumeService? = nil) {
+    public init(home: URL = AppSandbox.userHome, volumes: VolumeService? = nil) {
         self.home = home
         self.volumes = volumes ?? VolumeService(home: home)
     }

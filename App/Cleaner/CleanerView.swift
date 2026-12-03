@@ -300,10 +300,18 @@ private struct SkippedRuleRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(skippedRule.rule.title)
                     .font(.callout)
-                Text("Skipped while \(skippedRule.runningProcess) is running")
+                Text(skippedReason)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    private var skippedReason: String {
+        #if APP_STORE
+        "Skipped: the App Store version can't check whether \(skippedRule.runningProcess) is running"
+        #else
+        "Skipped while \(skippedRule.runningProcess) is running"
+        #endif
     }
 }

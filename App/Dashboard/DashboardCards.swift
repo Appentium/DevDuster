@@ -297,7 +297,11 @@ struct MacInfoCard: View {
 struct QuickActionsCard: View {
     let onOpen: (SidebarSection) -> Void
 
+    #if APP_STORE
+    private let sections: [SidebarSection] = [.cleaner, .developerTools, .projects, .largeFiles, .diskMap]
+    #else
     private let sections: [SidebarSection] = [.cleaner, .developerTools, .uninstaller, .largeFiles, .diskMap, .system]
+    #endif
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -355,6 +359,8 @@ struct VolumeCard: View {
                     .foregroundStyle(.secondary)
             }
 
+            // The sandbox can't read or empty the Trash.
+            #if !APP_STORE
             Divider()
 
             HStack {
@@ -370,6 +376,7 @@ struct VolumeCard: View {
                     .buttonStyle(.bordered)
                     .disabled(entry.volume.isReadOnly || entry.trashBytes == 0 || isEmptying)
             }
+            #endif
         }
         .dashboardCard()
     }

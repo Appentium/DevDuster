@@ -39,7 +39,12 @@ struct DiskMapView: View {
         HStack(spacing: 12) {
             Picker("Location", selection: Binding(
                 get: { model.selectedSource },
-                set: { model.selectSource($0) }
+                set: { source in
+                    #if APP_STORE
+                    guard FolderAccess.requestIfNeeded(source.url) == .granted else { return }
+                    #endif
+                    model.selectSource(source)
+                }
             )) {
                 ForEach(model.availableSources) { source in
                     Text(source.label).tag(source)

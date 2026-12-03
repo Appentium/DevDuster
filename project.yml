@@ -30,7 +30,8 @@ targets:
     type: application
     platform: macOS
     sources:
-      - App
+      - path: App
+        excludes: ["Onboarding/FolderAccess.swift", "Onboarding/HomeAccessSheet.swift"]
       - path: Helper/com.appentium.devduster.helper.plist
         buildPhase:
           copyFiles:
@@ -67,6 +68,37 @@ targets:
         codeSign: true
         copy:
           destination: executables
+  DevDusterAppStore:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: ["Updates/**", "System/**", "Uninstaller/**", "Relocate/**", "Onboarding/FullDiskAccess*", "Info.plist"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.appentium.devduster.appstore
+        PRODUCT_NAME: DevDuster
+        EXECUTABLE_NAME: DevDusterApp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DevDuster
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ENABLE_APP_SANDBOX: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_STORE
+    info:
+      path: AppStore/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: AppStore/DevDuster.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.network.client: true
+    dependencies:
+      - package: DusterCore
   DusterHelper:
     type: tool
     platform: macOS
@@ -102,5 +134,11 @@ schemes:
     build:
       targets:
         DevDuster: all
+    run:
+      config: Debug
+  DevDusterAppStore:
+    build:
+      targets:
+        DevDusterAppStore: all
     run:
       config: Debug

@@ -57,7 +57,7 @@ public struct DevStorageAnalyzer: Sendable {
     private let size: @Sendable (URL) -> Int64
 
     public init(
-        home: URL = FileManager.default.homeDirectoryForCurrentUser,
+        home: URL = AppSandbox.userHome,
         tools: [DevTool] = DevStorageAnalyzer.builtIn,
         includesMacPaths: Bool = true,
         // A fresh calculator per folder, so a hard link seen in one folder still counts in the next.

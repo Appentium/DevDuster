@@ -22,6 +22,11 @@ struct CleanResultSummaryView: View {
             }
 
             if summary.mode == .trash, summary.cleanedCount > 0 {
+                #if APP_STORE
+                Text("Empty the Trash in Finder to free the space.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                #else
                 Text("Space is only freed once that volume's Trash is emptied.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -38,6 +43,7 @@ struct CleanResultSummaryView: View {
                         }
                     }
                 }
+                #endif
             }
 
             if summary.cleanedCount > 0 {

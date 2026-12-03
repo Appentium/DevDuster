@@ -40,7 +40,7 @@ public struct Relocator: Sendable {
     private let volumes: @Sendable () -> [Volume]
 
     public init(
-        home: URL = FileManager.default.homeDirectoryForCurrentUser,
+        home: URL = AppSandbox.userHome,
         openFiles: OpenFileProbe = .system,
         volumes: @escaping @Sendable () -> [Volume] = { VolumeService().volumes() }
     ) {

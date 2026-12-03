@@ -24,7 +24,7 @@ public struct RelocationCatalog: Sendable {
     private let home: URL
     private let tools: [DevTool]
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+    public init(home: URL = AppSandbox.userHome) {
         self.init(home: home, tools: DevStorageAnalyzer.builtIn + Self.extraTools)
     }
 
