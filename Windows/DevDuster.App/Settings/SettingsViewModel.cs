@@ -45,6 +45,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         _initialized = true;
     }
 
+    // The Store package and the GitHub installer are the same code; the Store one can't run anything as administrator.
+    public string EditionText =>
+        $"DevDuster {AppServices.AppVersion} · {(AppServices.IsPackaged ? "Microsoft Store" : "Installer")}";
+
+    public string EditionDetail => AppServices.IsPackaged
+        ? "The Microsoft Store version doesn't run anything as administrator: the System section opens Windows Storage settings, and Move Tools can't move folders inside AppData. The installer from GitHub has both."
+        : "Installed from GitHub. Update by running a newer Setup from the latest release.";
+
     public IReadOnlyList<string> Hours { get; }
     public ObservableCollection<string> ExcludedPaths { get; }
 

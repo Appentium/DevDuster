@@ -151,13 +151,22 @@ The CLI commands are:
 
 Microsoft Store: coming soon. See [docs/WINDOWS_STORE.md](docs/WINDOWS_STORE.md) for the Store listing.
 
+The Store version and the GitHub installer are built from the same code. Settings → About shows which one you have. The Store version never runs anything as administrator, so it has two limits:
+
+| | Microsoft Store | GitHub installer |
+|---|---|---|
+| **System** section | Shows sizes and opens Windows Settings → Storage, where Windows cleans them | Cleans the Windows Update cache, old components and crash dumps after a UAC prompt |
+| **Move Tools** | Can't move folders inside `AppData` | Can |
+| Updates | Automatic | Run a newer Setup |
+| Signed | By Microsoft | Not yet (SmartScreen asks once) |
+
 The x64 installer ships in the same release as the Mac app: download [`DevDuster-Setup-x64.exe`](https://github.com/Appentium/DevDuster/releases/latest/download/DevDuster-Setup-x64.exe) from the [latest release](https://github.com/Appentium/DevDuster/releases/latest). It installs into `%LOCALAPPDATA%\Programs\DevDuster` (or Program Files if you choose all users). To update, run a newer Setup over it. It has no Store limits: Move Tools can also move folders inside `AppData`. It is not code-signed yet, so Windows SmartScreen asks for confirmation the first time (More info → Run anyway). There are no automatic updates. The same app is also attached as a portable folder, `DevDuster-windows-x64.zip`.
 
 To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`), then:
 
 ```bash
 dotnet publish Windows/DevDuster.App -c Release -p:Platform=x64 -p:Unpackaged=true -o Windows/build/stage/DevDuster
-ISCC.exe /DAppVersion=0.3.0 Windows/Installer/DevDuster.iss
+ISCC.exe /DAppVersion=0.3.1 Windows/Installer/DevDuster.iss
 ```
 
 The script is `Windows/Installer/DevDuster.iss`, and the output is `Windows/build/DevDuster-Setup-x64.exe`. Keep that file name when you attach it to a release, so the "latest" download link keeps working.

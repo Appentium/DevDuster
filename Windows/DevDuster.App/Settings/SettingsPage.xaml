@@ -185,6 +185,19 @@
                         <HyperlinkButton Content="What is sent and why" NavigateUri="https://devduster.com/privacy.html#stats" Padding="0" />
                     </StackPanel>
                 </Border>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="About" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.EditionText}" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.EditionDetail}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                        <HyperlinkButton Content="devduster.com" NavigateUri="https://devduster.com" Padding="0" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
     </Grid>
