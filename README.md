@@ -149,7 +149,7 @@ The CLI commands are:
 | `duster clean [--delete] [--yes]` | Cleans the Safe tier. Moves to the Recycle Bin unless `--delete` is given; `--yes` skips the confirmation. |
 | `duster dig [path]` | Shows what fills a drive or folder, with findings. Read-only. |
 
-Microsoft Store: coming soon. See [docs/WINDOWS_STORE.md](docs/WINDOWS_STORE.md) for the Store listing.
+**Microsoft Store:** [get DevDuster from the Microsoft Store](https://apps.microsoft.com/detail/9PNLNRCZVSCW), or run `winget install 9PNLNRCZVSCW --source msstore`. The Store installs and updates it automatically.
 
 The Store version and the GitHub installer are built from the same code. Settings → About shows which one you have. The Store version never runs anything as administrator, so it has two limits:
 
@@ -160,7 +160,7 @@ The Store version and the GitHub installer are built from the same code. Setting
 | Updates | Automatic | Run a newer Setup |
 | Signed | By Microsoft | Not yet (SmartScreen asks once) |
 
-The x64 installer ships in the same release as the Mac app: download [`DevDuster-Setup-x64.exe`](https://github.com/Appentium/DevDuster/releases/latest/download/DevDuster-Setup-x64.exe) from the [latest release](https://github.com/Appentium/DevDuster/releases/latest). It installs into `%LOCALAPPDATA%\Programs\DevDuster` (or Program Files if you choose all users). To update, run a newer Setup over it. It has no Store limits: Move Tools can also move folders inside `AppData`. It is not code-signed yet, so Windows SmartScreen asks for confirmation the first time (More info → Run anyway). There are no automatic updates. The same app is also attached as a portable folder, `DevDuster-windows-x64.zip`.
+The x64 installer ships in the same release as the Mac app: download [`DevDuster-Setup-x64.exe`](https://github.com/Appentium/DevDuster/releases/latest/download/DevDuster-Setup-x64.exe) from the [latest release](https://github.com/Appentium/DevDuster/releases/latest). It installs into `%LOCALAPPDATA%\Programs\DevDuster` (or Program Files if you choose all users). To update, run a newer Setup over it. It has none of the Store limits in the table above. It is not code-signed yet, so Windows SmartScreen asks for confirmation the first time (More info → Run anyway). There are no automatic updates. The same app is also attached as a portable folder, `DevDuster-windows-x64.zip`.
 
 To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`), then:
 
